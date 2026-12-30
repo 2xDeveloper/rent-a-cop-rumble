@@ -1,0 +1,32 @@
+CREDITS
+
+MUSIC
+All music by Kevin MacLeod (incompetech.com)
+Licensed under Creative Commons: By Attribution 4.0 License
+http://creativecommons.org/licenses/by/4.0/
+
+"Lobby Time" Kevin MacLeod (incompetech.com)
+"Local Forecast - Elevator" Kevin MacLeod (incompetech.com)
+"Run Amok" Kevin MacLeod (incompetech.com)
+"Movement Proposition" Kevin MacLeod (incompetech.com)
+"Bossa Antigua" Kevin MacLeod (incompetech.com)
+"Investigations" Kevin MacLeod (incompetech.com)
+"Static Motion" Kevin MacLeod (incompetech.com)
+"Darkest Child" Kevin MacLeod (incompetech.com)
+"Darkling" Kevin MacLeod (incompetech.com)
+"Comfortable Mystery 4" Kevin MacLeod (incompetech.com)
+Each track was shortened, volume matched and looped for the game.
+
+SOUND EFFECTS
+Recordings, all CC0:
+BigSoundBank.com by Joseph SARDIN
+"Impact Sounds" and "Interface Sounds" by Kenney, kenney.nl
+OpenGameArt.org: BMacZero, Darsycho, trazzz123, rubberduck, qubodup, Owlish Media, artisticdude, haeldb, wuxiascrub
+"Cry of woman" by AlucardsBride, Wikimedia Commons
+The siren and the fountain, scooter and golf cart loops are made for the game.
+
+TEXTURES
+ambientCG.com (CC0)
+
+VOICES
+Dispatcher and shopper voices: Apple text-to-speech.

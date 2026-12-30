@@ -1,0 +1,34 @@
+name: build and tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  app:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build for the iPhone simulator
+        run: >
+          xcodebuild build -quiet
+          -project RentACop.xcodeproj -scheme RentACop
+          -destination 'generic/platform=iOS Simulator'
+          CODE_SIGNING_ALLOWED=NO
+
+  simulation:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash tools/headless.sh Tests/HeadlessSmoke mall
+      - run: bash tools/headless.sh Tests/HeadlessSmoke supermarket
+      - run: bash tools/headless.sh Tests/HeadlessSmoke airport
+      - run: bash tools/headless.sh Tests/HeadlessCombat
+      - run: bash tools/headless.sh Tests/HeadlessNet
+      - run: bash tools/headless.sh Tests/HeadlessCar
+      - run: bash tools/headless.sh Tests/HeadlessAirport
+      - run: bash tools/headless.sh Tests/HeadlessAudio
+      - run: bash tools/headless.sh Tests/HeadlessAI quick

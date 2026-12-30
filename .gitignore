@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcarchive
+*.ipa
+*.dSYM/
+
+# Signing files never belong in the repo
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+ExportOptions.plist
+
+# Python (tools/)
+__pycache__/
+*.pyc
