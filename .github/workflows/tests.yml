@@ -6,9 +6,10 @@ permissions:
   contents: read
 
 jobs:
-  app:
+  # One job, so only one Mac is needed. Every test runs, also when a step before it failed.
+  build-and-test:
     runs-on: macos-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v7
       - name: Build for the iPhone simulator
@@ -17,18 +18,21 @@ jobs:
           -project RentACop.xcodeproj -scheme RentACop
           -destination 'generic/platform=iOS Simulator'
           CODE_SIGNING_ALLOWED=NO
-
-  simulation:
-    runs-on: macos-latest
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v7
-      - run: bash tools/headless.sh Tests/HeadlessSmoke mall
-      - run: bash tools/headless.sh Tests/HeadlessSmoke supermarket
-      - run: bash tools/headless.sh Tests/HeadlessSmoke airport
-      - run: bash tools/headless.sh Tests/HeadlessCombat
-      - run: bash tools/headless.sh Tests/HeadlessNet
-      - run: bash tools/headless.sh Tests/HeadlessCar
-      - run: bash tools/headless.sh Tests/HeadlessAirport
-      - run: bash tools/headless.sh Tests/HeadlessAudio
-      - run: bash tools/headless.sh Tests/HeadlessAI quick
+      - if: ${{ !cancelled() }}
+        run: bash tools/headless.sh Tests/HeadlessSmoke mall
+      - if: ${{ !cancelled() }}
+        run: bash tools/headless.sh Tests/HeadlessSmoke supermarket
+      - if: ${{ !cancelled() }}
+        run: bash tools/headless.sh Tests/HeadlessSmoke airport
+      - if: ${{ !cancelled() }}
+        run: bash tools/headless.sh Tests/HeadlessCombat
+      - if: ${{ !cancelled() }}
+        run: bash tools/headless.sh Tests/HeadlessNet
+      - if: ${{ !cancelled() }}
+        run: bash tools/headless.sh Tests/HeadlessCar
+      - if: ${{ !cancelled() }}
+        run: bash tools/headless.sh Tests/HeadlessAirport
+      - if: ${{ !cancelled() }}
+        run: bash tools/headless.sh Tests/HeadlessAudio
+      - if: ${{ !cancelled() }}
+        run: bash tools/headless.sh Tests/HeadlessAI quick
